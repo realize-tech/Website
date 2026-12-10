@@ -60,6 +60,16 @@ The page sends `email`, `source` (hostname) and `referrer`. A duplicate email re
 
 4. When the Pages settings show the DNS check passed, tick "Enforce HTTPS".
 
+## 3. Welcome email (optional)
+
+Each new sign-up can get one thank-you email. The design is `email/welcome.html` (open it in a browser to preview); its picture is `assets/email-arm.jpg`, loaded from the live site. Sending is done by a database trigger, `supabase/welcome_email.sql`, which calls [Resend](https://resend.com) (free up to 3,000 emails a month, 100 a day). Nothing is sent until all three steps are done:
+
+1. Resend: create an account, add the domain `realize.company`, and add the DNS records it shows at Porkbun. Wait until Resend marks the domain verified, then create an API key with "Sending access".
+2. Supabase, SQL editor: store the key with `select vault.create_secret('re_your_key_here', 'resend_api_key');`. Type it there, never into a file in this repo.
+3. Supabase, SQL editor: paste and run all of `supabase/welcome_email.sql`.
+
+The sender is `Realize <hello@realize.company>`; change it in the SQL file if you want another address. `realize.company` has no mailbox yet, so replies to that address go nowhere until you set one up. A duplicate sign-up creates no new row and so sends no second email. If Resend is down or the key is missing, the sign-up is still saved. To stop the emails: `drop trigger waitlist_welcome on public.waitlist;`.
+
 ## What's on the page
 
 - A warm grey-white ground (`#ecebe8`) with a soft light spot behind the arm and a faint paper grain, warm near-black type, and one vermilion (`#e5472b`) that appears only on the fastener being chosen and its leader line.
