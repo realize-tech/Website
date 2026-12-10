@@ -55,5 +55,6 @@ The page sends `email`, `source` (hostname) and `referrer`. A duplicate email re
 ## What's on the page
 
 - The look follows the Realize pitch deck: near-black ground, off-white heavy condensed caps (Anton), one red (#d4432f), small monospace labels.
-- Giant REALIZE wordmark, the deck's line "For the builders of what comes next.", one short sentence, the email form. No photos, customers, logos or numbers.
+- A dim robot arm drawn on a canvas stands beside the wordmark and moves parts between two stacks. It holds still for visitors with "reduce motion" turned on.
+- REALIZE wordmark, the deck's line "For the builders of what comes next.", one short sentence, the email form. No photos, customers, logos or numbers.
 - One screen, no scrolling, on desktop and phones. The wordmark rises in on load; that is skipped for visitors with "reduce motion" turned on.
