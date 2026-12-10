@@ -2,7 +2,9 @@
 
 One static file: `index.html`. No build step. Fonts load from Google Fonts; everything else is inline.
 
-Until a waitlist backend is configured, the page runs in **preview mode**: the form works and shows the success state, but nothing is saved, and the footer says "Preview: sign-ups are not stored yet". That line disappears once a backend is set.
+The live site stores sign-ups in the Supabase project `realize-website`, table `waitlist`.
+
+With an empty `CONFIG`, the page runs in **preview mode**: the form works and shows the success state, but nothing is saved, and the footer says "Preview: sign-ups are not stored yet". That line disappears once a backend is set.
 
 ## 1. Pick a waitlist backend (edit `CONFIG` near the top of the `<script>`)
 
@@ -16,17 +18,21 @@ Use a dedicated Supabase project for the waitlist.
 ```sql
 create table public.waitlist (
   id bigint generated always as identity primary key,
-  email text not null unique check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' and length(email) <= 254),
-  source text,
-  referrer text,
+  email text not null check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' and length(email) <= 254),
+  source text check (length(source) <= 255),
+  referrer text check (length(referrer) <= 300),
   created_at timestamptz not null default now()
 );
+create unique index waitlist_email_key on public.waitlist (lower(email));
 alter table public.waitlist enable row level security;
 -- Visitors may add a row, never read, change or delete one.
+revoke all on public.waitlist from anon, authenticated;
+grant usage on schema public to anon;
+grant insert on public.waitlist to anon;
 create policy "anyone can join" on public.waitlist for insert to anon with check (true);
 ```
 
-3. Project Settings → API: copy the **Project URL** and the **anon public** key into `CONFIG.supabaseUrl` and `CONFIG.supabaseAnonKey`. The anon key is meant to be public; the policy above only allows inserts.
+3. Project Settings → API keys: copy the **Project URL** and the **publishable** key into `CONFIG.supabaseUrl` and `CONFIG.supabaseAnonKey`. That key is meant to be public; the policy above only allows inserts. Never put the secret or service_role key in the page.
 4. See sign-ups in Table editor → `waitlist`, or export as CSV.
 
 The page sends `email`, `source` (hostname) and `referrer`. A duplicate email returns 409, which the page treats as success.
