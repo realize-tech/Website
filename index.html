@@ -2,96 +2,104 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Realize</title>
-<meta name="claude:search" content="A one-screen teaser landing page for Realize, a hardware design company. A heavy condensed REALIZE wordmark in off-white on near-black, with a dim animated robot arm beside it that moves parts between two stacks. The line Automating mechanical design, a red waitlist button and small monospace labels. Visitors join a waitlist with their email. No scrolling.">
+<meta name="claude:search" content="A one-screen teaser landing page for Realize, a hardware design company. A warm grey-white page with a see-through 3D drawing of an SO-101 robot arm in the middle, like glass with inked edges: it starts as faint outlines and its seventeen parts arrive one by one, each in vermilion until it settles, while a small label counts the parts sourced. The line Automating mechanical design at the bottom left, an email waitlist form at the bottom right, small monospace labels. No scrolling.">
 <meta name="description" content="Realize is automating mechanical design: from design to every part, ready to order. Join the waitlist.">
 <meta property="og:title" content="Realize">
 <meta property="og:description" content="Automating mechanical design. Join the waitlist.">
-<meta name="theme-color" content="#0b0b0b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Cpath d='M8 6h9.5c4 0 6.5 2.300 6.500 6 0 2.700-1.300 4.600-3.500 5.500L24.500 26h-5.400l-3.400-7.500H13V26H8z M13 10.200v4.300h3.700c1.500 0 2.300-.800 2.300-2.150s-.800-2.150-2.300-2.150z' fill='%23f2efe9' fill-rule='evenodd'/%3E%3Crect x='8' y='27.500' width='16.500' height='2' fill='%23d4432f'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ecebe8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ecebe8'/%3E%3Cpath d='M9 6.500h8.500c3.800 0 6.200 2.200 6.200 5.700 0 2.600-1.300 4.400-3.400 5.200l4 8.100h-4.900l-3.300-7.100H13v7.100H9z M13 10.300v4.300h3.900c1.500 0 2.300-.800 2.300-2.150s-.800-2.150-2.300-2.150z' fill='%231a1917' fill-rule='evenodd'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/so101.glb" as="fetch" crossorigin>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
 <style>
-/* VOICE the Realize pitch deck: loud type, few words, black and off-white with one red
-   IDEA the deck's title slide as a web page
-   PICTURE a dim robot arm on the right, slowly moving parts between two stacks, like the deck's night launch-pad slide
-   COLOUR near-black ground, off-white type, signal red #d4432f for the one action
-   TYPE Anton (heavy condensed caps) + Inter, JetBrains Mono for small labels
-   LAYOUT one screen, no scroll: labels top, wordmark bottom-left with the arm standing beside it, rule, tagline and form under it */
-:root{color-scheme:dark;--bg:#0b0b0b;--ink:#f2efe9;--soft:#a8a39a;--dim:#6f6b64;--red:#d4432f;--rule:rgba(242,239,233,.16)}
+/* IDEA    your CAD in, every part found: a see-through drawing of somebody's design (the SO-101 arm), whose parts
+           arrive one by one as they are sourced. The arm is the customer's design, not the product, so it stays a drawing
+   COLOUR  warm grey-white ground #ecebe8, warm near-black ink, one vermilion used only for a part in flight
+   TYPE    Host Grotesk (regular weight, tight) + Geist Mono for the small technical labels
+   LAYOUT  one screen, no scroll: the arm fills the upper middle, headline bottom left, form bottom right */
+:root{color-scheme:light;--bg:#ecebe8;--ink:#1a1917;--soft:rgba(26,25,23,.62);--dim:rgba(26,25,23,.42);--rule:rgba(26,25,23,.16);--hot:#e5472b;--pad:max(4vw,20px)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink)}
-body{font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0 max(4vw,18px)}
-.mono{font:500 12px/1.4 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 0;color:var(--soft)}
-header .live{display:flex;align-items:center;gap:8px}
-header .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 2.4s ease-in-out infinite}
-@keyframes blink{50%{opacity:.25}}
-main{min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(16px,3svh,36px)}
-.stage{flex:1;min-height:0;display:flex;align-items:flex-end;gap:2vw;margin-bottom:clamp(14px,2.4svh,28px)}
-.fig{flex:1;align-self:stretch;position:relative;margin-top:10px;clip-path:inset(-100vh -100vw 0 -100vw);animation:fade 1.6s .3s ease both}
-.fig::before{content:"";position:absolute;left:calc(var(--hx,50%) - var(--hr,0px));top:calc(var(--hy,50%) - var(--hr,0px));width:calc(2*var(--hr,0px));height:calc(2*var(--hr,0px));background:radial-gradient(closest-side,rgba(242,239,233,.11),rgba(242,239,233,0));pointer-events:none}
-.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-@keyframes fade{from{opacity:0}}
-h1{flex:none;font:400 clamp(72px,min(20vw,31svh),330px)/.82 Anton,Impact,"Arial Narrow Bold",sans-serif;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 0 -.04em;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}}
-.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px;border-top:1px solid var(--rule);padding-top:clamp(14px,2.4svh,24px)}
-.tag{font:400 clamp(22px,min(3vw,4.4svh),40px)/1.02 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
-.tag em{font-style:normal;color:var(--red)}
-.sub{color:var(--soft);font-size:15px;margin:8px 0 0}
-.join{flex:0 1 460px}
-form{display:flex;gap:8px}
-input[type=email]{flex:1 1 auto;width:0;height:50px;border-radius:0;border:1px solid rgba(242,239,233,.35);background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:0 14px}
+body{font:16px/1.5 "Host Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:0 var(--pad)}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60vmax 46vmax at var(--gx,56%) var(--gy,38%),#f7f6f3 0,rgba(247,246,243,0) 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+#arm{position:fixed;inset:0;z-index:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
+#arm.on{opacity:1}
+header,main,footer{position:relative;z-index:1}
+.mono{font:400 11.500px/1.4 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:clamp(18px,3svh,30px) 0 0}
+.brand{font:600 19px/1 "Host Grotesk",sans-serif;letter-spacing:-.03em}
+.read{display:flex;gap:14px;color:var(--soft);white-space:nowrap;opacity:0;transition:opacity .6s}
+.read.on{opacity:1}
+.read b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.read i{font-style:normal;width:6px;height:6px;border-radius:50%;background:var(--hot);align-self:center;opacity:0;transition:opacity .25s}
+.read.fly i{opacity:1}
+main{grid-row:3;display:flex;align-items:flex-end;justify-content:space-between;gap:28px 48px;padding-bottom:clamp(18px,3.4svh,34px);animation:in .7s .1s ease both}
+@keyframes in{from{opacity:0}}
+h1{font:400 clamp(36px,min(5.400vw,9.500svh),86px)/.98 "Host Grotesk",sans-serif;letter-spacing:-.04em;margin:0 0 0 -.04em;text-wrap:balance}
+.sub{color:var(--soft);font-size:clamp(15px,1.150vw,17px);margin:clamp(10px,1.800svh,18px) 0 0}
+.join{flex:0 1 400px;padding-bottom:4px}
+form{display:flex;height:52px;border:1px solid rgba(26,25,23,.3);border-radius:3px;background:rgba(247,246,243,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .15s}
+form:focus-within{border-color:var(--ink)}
+input[type=email]{flex:1 1 auto;width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:0 16px;border-radius:0}
 input[type=email]::placeholder{color:var(--dim)}
-input[type=email]:focus{outline:none;border-color:var(--ink)}
-button{flex:none;height:50px;padding:0 20px;border:0;border-radius:0;background:var(--red);color:var(--ink);font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;cursor:pointer;transition:background .15s}
-button:hover{background:#e5533e}
-button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-button[disabled]{opacity:.7;cursor:progress}
+input[type=email]:focus{outline:none}
+button{flex:none;margin:5px;padding:0 20px;border:0;border-radius:2px;background:var(--ink);color:#f4f3f0;font:500 15px/1 "Host Grotesk",sans-serif;letter-spacing:-.01em;cursor:pointer;transition:background .15s}
+button:hover{background:#000}
+button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+button[disabled]{opacity:.6;cursor:progress}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.note{font-size:13px;color:var(--dim);margin:10px 0 0;min-height:1.4em}
-.note.ok{color:var(--ink);font-size:15px}
-.note.err{color:var(--red)}
+.note{font-size:13px;color:var(--dim);margin:10px 0 0;min-height:1.5em}
+.note.ok{color:var(--ink);font-size:16px}
+.note.err{color:#b8321a}
 .done form{display:none}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:14px 0 18px;color:var(--dim);border-top:1px solid var(--rule)}
-.preview{color:var(--red)}
-@media(max-width:999px){.stage{flex-direction:column;align-items:stretch;gap:6px}.fig{order:-1;margin-top:6px}h1{font-size:clamp(64px,min(24vw,19svh),200px)}}
-@media(max-width:700px){.row{flex-direction:column;align-items:stretch}.join{flex:none}}
-@media(max-height:600px){.sub{display:none}.note:not(.ok):not(.err){display:none}}
-@media(prefers-reduced-motion:reduce){h1,.fig,header .live::before{animation:none}}
+footer{grid-row:4;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:12px 0 max(16px,env(safe-area-inset-bottom));color:var(--dim);border-top:1px solid var(--rule)}
+footer a{color:inherit;text-decoration:none}
+footer a:hover{color:var(--ink)}
+.preview{color:#b8321a}
+@media(max-width:820px){
+  main{flex-direction:column;align-items:stretch;gap:18px}
+  h1{font-size:clamp(34px,min(10.500vw,6.600svh),60px)}
+  .join{flex:none}
+  .read span{display:none}
+  footer .credit{display:none}
+}
+@media(max-height:560px){.sub,.note:not(.ok):not(.err){display:none}}
+@media(prefers-reduced-motion:reduce){main{animation:none}#arm,.read{transition:none}}
 </style>
 </head>
 <body>
+<canvas id="arm" aria-hidden="true"></canvas>
+
 <header>
-  <span class="mono">Realize</span>
-  <span class="mono live">Waitlist open</span>
+  <span class="brand">Realize</span>
+  <span class="mono read" id="read" aria-hidden="true"><i></i><span id="pname">SO-101</span><b id="pnum">00/17</b></span>
 </header>
 
 <main id="copy">
-  <div class="stage">
-    <h1>Realize</h1>
-    <div class="fig" aria-hidden="true"><canvas id="arm"></canvas></div>
+  <div>
+    <h1>Automating<br>mechanical design.</h1>
+    <p class="sub">From design to every part, ready to order.</p>
   </div>
-  <div class="row">
-    <div>
-      <p class="tag">Automating <em>mechanical design.</em></p>
-      <p class="sub">From design to every part, ready to order.</p>
-    </div>
-    <div class="join">
-      <form id="wl" novalidate>
-        <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="company_site" id="hp" tabindex="-1" autocomplete="off"></label>
-        <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email" required aria-label="Email address">
-        <button type="submit" id="go">Join the waitlist</button>
-      </form>
-      <p class="note" id="note" role="status" aria-live="polite">One email when there's something to show.</p>
-    </div>
+  <div class="join">
+    <form id="wl" novalidate>
+      <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="company_site" id="hp" tabindex="-1" autocomplete="off"></label>
+      <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email" required aria-label="Email address">
+      <button type="submit" id="go">Join the waitlist</button>
+    </form>
+    <p class="note" id="note" role="status" aria-live="polite">One email when there's something to show.</p>
   </div>
 </main>
 
 <footer class="mono">
   <span>&copy; <span id="yr">2026</span> Realize</span>
+  <span class="credit">Shown: SO-101, an open-source arm by <a href="https://github.com/TheRobotStudio/SO-ARM100" rel="noopener">TheRobotStudio</a></span>
   <span id="mode">realize.company</span>
 </footer>
 
@@ -158,165 +166,202 @@ form.addEventListener('submit', async e => {
     say('Something went wrong on our side. Please try again in a minute.', 'err');
   } finally { go.disabled = false; go.textContent = 'Join the waitlist'; }
 });
+}
+</script>
 
+<script type="module">
+/* ---------- The arm: a real SO-101 (meshes from TheRobotStudio/SO-ARM100, Apache-2.0), drawn as see-through outlines,
+              then filled in part by part. If WebGL or the model is unavailable the page simply stays without it. ---------- */
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
-/* ---------- Robot arm: a dim side view, moving parts between two stacks ---------- */
-const cv = document.getElementById('arm'), ctx = cv.getContext('2d');
+// Kinematics from so101_new_calib.urdf. Visual: [mesh, x,y,z, roll,pitch,yaw, isServo]. Listed in build order.
+const H = 1.5708, P = 3.14159;
+const LINKS = {
+  base:     [['base_so101_v2', -.006365,0,-.0024, H,0,H, 0], ['base_motor_holder_so101_v1', -.006365,-.000099,-.0024, H,0,H, 0],
+             ['sts3215_03a_v1', .026335,0,.0437, 0,0,0, 1], ['waveshare_mounting_plate_so101_v2', -.030983,-.000199,.0474, H,0,H, 0]],
+  shoulder: [['sts3215_03a_v1', -.030399,.000422,-.0417, H,H,0, 1], ['motor_holder_so101_base_v1', -.067599,-.000178,.01585, H,-H,0, 0],
+             ['rotation_pitch_so101_v1', .012201,.000022,.0464, -H,0,0, 0]],
+  upper:    [['upper_arm_so101_v1', -.065085,.012,.0182, P,0,0, 0], ['sts3215_03a_v1', -.11257,-.0155,.0187, -P,0,-H, 1]],
+  lower:    [['under_arm_so101_v1', -.06485,-.032,.0182, P,0,0, 0], ['motor_holder_so101_wrist_v1', -.06485,-.032,.018, -P,0,0, 0],
+             ['sts3215_03a_v1', -.1224,.0052,.0187, -P,0,-P, 1]],
+  wrist:    [['wrist_roll_pitch_so101_v2', 0,-.028,.0181, -H,-H,0, 0], ['sts3215_03a_no_horn_v1', 0,-.0424,.0306, H,H,0, 1]],
+  gripper:  [['wrist_roll_follower_so101_v1', 0,-.000218,.00095, -P,0,0, 0], ['sts3215_03a_v1', .0077,.0001,-.0234, -H,0,0, 1]],
+  jaw:      [['moving_jaw_so101_v1', 0,0,.0189, 0,0,0, 0]]
+};
+// Joint: [name, parent, child, x,y,z, roll,pitch,yaw]
+const JOINTS = [
+  ['pan', 'base', 'shoulder', .038835,0,.0624, P,0,-P], ['lift', 'shoulder', 'upper', -.030399,-.018278,-.0542, -H,-H,0],
+  ['elbow', 'upper', 'lower', -.11257,-.028,0, 0,0,H], ['flex', 'lower', 'wrist', -.1349,.0052,0, 0,0,-H],
+  ['roll', 'wrist', 'gripper', 0,-.0611,.0181, H,.04868,P], ['grip', 'gripper', 'jaw', .0202,.0188,-.0234, H,0,0]
+];
+const NAMES = { base_so101_v2: 'Base', base_motor_holder_so101_v1: 'Base motor holder', sts3215_03a_v1: 'STS3215 servo',
+  sts3215_03a_no_horn_v1: 'STS3215 servo', waveshare_mounting_plate_so101_v2: 'Controller plate',
+  motor_holder_so101_base_v1: 'Shoulder motor holder', rotation_pitch_so101_v1: 'Shoulder bracket', upper_arm_so101_v1: 'Upper arm',
+  under_arm_so101_v1: 'Lower arm', motor_holder_so101_wrist_v1: 'Wrist motor holder', wrist_roll_pitch_so101_v2: 'Wrist',
+  wrist_roll_follower_so101_v1: 'Gripper', moving_jaw_so101_v1: 'Jaw' };
+const POSE = { pan: 0, lift: -.6, elbow: .72, flex: .6, roll: 0, grip: .55 };
+
+// Timeline, seconds. Outlines first, parts fly in one after another, the arm moves a little, parts fade back to outlines, repeat.
+const T0 = 1.1, STEP = .58, FLY = 1.7, MOVE = 11, OUT = 2.6;
+// How present the arm is: glass strength of a placed part, edge strength of a stand-in and of a placed part.
+const GLASS = .4, EDGE0 = .07, EDGE1 = .11;
+const canvas = document.getElementById('arm'), read = document.getElementById('read'),
+      pname = document.getElementById('pname'), pnum = document.getElementById('pnum');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TAU = Math.PI * 2;
-// Scene units, y up, floor at y = 0.
-const VIEW = { x0: 52, x1: 372, y0: -2, y1: 236 };
-const S = { x: 310, y: 84 }, L1 = 118, L2 = 104, GRIP = 27;
-const PL = { A: 110, B: 205, h: 22, w: 50 }, BW = 34, BH = 13, HOVER = 150;
-const BLOCK_COL = ['#8d8981', '#d4432f', '#b9b5ad'];
-const ease = t => t < .5 ? 4*t*t*t : 1 - (-2*t + 2) ** 3 / 2;
-const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = (a, b, v) => { const x = clamp((v - a) / (b - a)); return x * x * (3 - 2 * x); };
+const outQuint = x => 1 - (1 - x) ** 5;
 
-// Build one full cycle: three parts A to B, then three back.
-const segs = [];
-{
-  const stacks = { A: [0, 1, 2], B: [] };
-  const rest = [0, 1, 2].map(i => ({ x: PL.A, y: PL.h + (i + .5) * BH }));
-  let at = [PL.A, HOVER];
-  const add = (dur, to, o0, o1, carry, arc) => {
-    segs.push({ dur, from: at, to, o0, o1, carry, arc: arc || 0, rest: rest.map(r => ({ ...r })) });
-    at = to;
-  };
-  const moves = ['AB', 'AB', 'AB', 'BA', 'BA', 'BA'];
-  for (const m of moves) {
-    const src = m[0], dst = m[1], id = stacks[src].pop();
-    const sy = PL.h + (stacks[src].length + .5) * BH, dy = PL.h + (stacks[dst].length + .5) * BH;
-    if (at[0] !== PL[src]) add(1.5, [PL[src], HOVER], 1, 1, null, 14);
-    add(.9, [PL[src], sy + GRIP], 1, 1, null);
-    add(.35, [PL[src], sy + GRIP], 1, 0, null);
-    add(.9, [PL[src], HOVER], 0, 0, id);
-    add(1.5, [PL[dst], HOVER], 0, 0, id, 14);
-    add(.9, [PL[dst], dy + GRIP], 0, 0, id);
-    rest[id] = { x: PL[dst], y: dy };
-    add(.35, [PL[dst], dy + GRIP], 0, 1, null);
-    add(.8, [PL[dst], HOVER], 1, 1, null);
-    stacks[dst].push(id);
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+catch (e) { renderer = null; }
+
+if (renderer) new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('assets/so101.glb', start, undefined, () => {});
+
+function start(gltf) {
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(20, 1, .05, 20);
+
+  // Geometry: bake the quantisation transform, then crisp CAD edges with smooth curved faces.
+  const geo = {}, edge = {};
+  gltf.scene.updateMatrixWorld(true);
+  gltf.scene.traverse(o => {
+    if (!o.isMesh) return;
+    const g = o.geometry.clone().applyMatrix4(o.matrixWorld), src = g.getAttribute('position'), pos = new Float32Array(src.count * 3);
+    for (let i = 0; i < src.count; i++) { pos[i * 3] = src.getX(i); pos[i * 3 + 1] = src.getY(i); pos[i * 3 + 2] = src.getZ(i); }
+    const plain = new THREE.BufferGeometry();
+    plain.setAttribute('position', new THREE.BufferAttribute(pos, 3)); plain.setIndex(g.getIndex());
+    const name = o.name || o.parent.name;
+    edge[name] = new THREE.EdgesGeometry(plain, 34);
+    geo[name] = toCreasedNormals(plain, .62);
+  });
+
+  // Kinematic tree. URDF is z-up; the stage turns it y-up and carries the slow drift.
+  const stage = new THREE.Group(), robot = new THREE.Group();
+  robot.rotation.x = -Math.PI / 2; stage.add(robot); scene.add(stage);
+  const link = {}, q = {};
+  for (const n in LINKS) link[n] = new THREE.Group();
+  robot.add(link.base);
+  for (const [n, parent, child, x, y, z, rr, rp, ry] of JOINTS) {
+    const origin = new THREE.Group(); origin.position.set(x, y, z); origin.rotation.set(rr, rp, ry, 'ZYX');
+    q[n] = new THREE.Group(); origin.add(q[n]); q[n].add(link[child]); link[parent].add(origin);
   }
-}
-const CYCLE = segs.reduce((n, s) => n + s.dur, 0);
+  const setPose = p => { for (const n in q) q[n].rotation.z = p[n]; };
+  setPose(POSE);
 
-function stateAt(t) {
-  let c = t % CYCLE, s = segs[0];
-  for (const g of segs) { if (c < g.dur) { s = g; break; } c -= g.dur; }
-  const e = ease(c / s.dur);
-  const w = [lerp(s.from[0], s.to[0], e), lerp(s.from[1], s.to[1], e) + Math.sin(Math.PI * e) * s.arc];
-  return { w, open: lerp(s.o0, s.o1, e), carry: s.carry, rest: s.rest };
-}
+  // A part is drawn like glass: clear where you look straight through a face, inked where the surface turns away.
+  // Nothing is lit and nothing hides anything else, so the arm stays a see-through drawing, not a product shot.
+  const INK = new THREE.Color(0x1a1917), HOT = new THREE.Color(0xe5472b);
+  const glass = () => new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color() }, uAlpha: { value: 0 } },
+    vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); vN = normalMatrix * normal; vV = -mv.xyz; gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 uColor; uniform float uAlpha; varying vec3 vN; varying vec3 vV; void main(){ float f = 1. - abs(dot(normalize(vN), normalize(vV))); gl_FragColor = vec4(uColor, uAlpha * (.035 + .965 * pow(f, 2.6))); \n#include <colorspace_fragment>\n }',
+    transparent: true, depthWrite: false, depthTest: false, side: THREE.FrontSide });
+  const parts = [];
+  for (const n in LINKS) for (const [mesh, x, y, z, rr, rp, ry, servo] of LINKS[n]) {
+    const home = new THREE.Group(); home.position.set(x, y, z); home.rotation.set(rr, rp, ry, 'ZYX'); link[n].add(home);
+    const mat = glass(), solid = new THREE.Mesh(geo[mesh], mat);
+    const fly = new THREE.Group(); fly.add(solid); home.add(fly);
+    // The stand-in: only the part's edges, very faint, where the part will sit.
+    const lines = new THREE.LineSegments(edge[mesh], new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0, depthWrite: false, depthTest: false }));
+    home.add(lines);
+    parts.push({ name: NAMES[mesh], k: servo ? GLASS * 1.15 : GLASS, home, fly, solid, mat, lines, off: new THREE.Vector3(), axis: new THREE.Vector3(), i: parts.length });
+  }
+  const N = parts.length, BUILT = T0 + (N - 1) * STEP + FLY, LEAVE = BUILT + MOVE, CYCLE = LEAVE + OUT + .6;
 
-let W = 0, H = 0, dpr = 1, k = 1, ox = 0, oy = 0;
-function size() {
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
-  W = cv.clientWidth; H = cv.clientHeight;
-  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-  const vw = VIEW.x1 - VIEW.x0, vh = VIEW.y1 - VIEW.y0;
-  k = Math.min(W / vw, H / vh, 2.2);
-  const right = W >= 520;                       // wide: stand at the right edge; narrow: centred
-  ox = (right ? W - vw * k : (W - vw * k) / 2) - VIEW.x0 * k;
-  oy = H + VIEW.y0 * k;
-  const fig = cv.parentElement.style;
-  fig.setProperty('--hx', X(238) + 'px'); fig.setProperty('--hy', Y(96) + 'px'); fig.setProperty('--hr', 240 * k + 'px');
-}
-const X = x => ox + x * k, Y = y => oy - y * k;
+  // Frame the assembled arm and work out where each part flies in from.
+  scene.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(robot), ball = box.getBoundingSphere(new THREE.Sphere()), mid = ball.center.clone();
+  const v = new THREE.Vector3(), qq = new THREE.Quaternion();
+  for (const p of parts) {
+    const c = new THREE.Box3().setFromObject(p.solid).getCenter(v.clone());
+    const d = c.sub(mid); d.y = Math.abs(d.y) * .4; d.normalize().multiplyScalar(.5);
+    d.y += .8; d.z += (p.i % 2 ? .5 : -.5) * .5; d.normalize().multiplyScalar(.17 + (p.i % 3) * .025);
+    p.home.getWorldQuaternion(qq).invert(); p.off.copy(d).applyQuaternion(qq);     // world offset → the part's own frame
+    p.axis.set(Math.sin(p.i * 2.4), Math.cos(p.i * 1.7), Math.sin(p.i * .9 + 1)).normalize();
+  }
 
-function link(a, b, w, body) {
-  const dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy) || 1;
-  let nx = -dy / n, ny = dx / n; if (ny < 0) { nx = -nx; ny = -ny; }   // normal pointing up
-  ctx.lineCap = 'round';
-  ctx.strokeStyle = '#141415'; ctx.lineWidth = (w + 3) * k; line(a, b);
-  ctx.strokeStyle = body; ctx.lineWidth = w * k; line(a, b);
-  const o = w / 2 - 2.2;
-  ctx.lineCap = 'butt';
-  ctx.strokeStyle = 'rgba(0,0,0,.42)'; ctx.lineWidth = 5 * k;
-  line([a[0] - nx * (o - 2), a[1] - ny * (o - 2)], [b[0] - nx * (o - 2), b[1] - ny * (o - 2)]);
-  ctx.strokeStyle = 'rgba(242,239,233,.34)'; ctx.lineWidth = 1.1 * k;
-  line([a[0] + nx * o, a[1] + ny * o], [b[0] + nx * o, b[1] + ny * o]);
-}
-function line(a, b) { ctx.beginPath(); ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(b[0]), Y(b[1])); ctx.stroke(); }
-function box(cx, cy, w, h, fill, top) {
-  ctx.fillStyle = fill; ctx.fillRect(X(cx - w / 2), Y(cy + h / 2), w * k, h * k);
-  if (top) { ctx.fillStyle = top; ctx.fillRect(X(cx - w / 2), Y(cy + h / 2), w * k, Math.max(1, 1.1 * k)); }
-}
-function joint(p, r) {
-  ctx.fillStyle = '#141415'; disc(p, r + 1.6);
-  ctx.fillStyle = '#2b2b2e'; disc(p, r);
-  ctx.strokeStyle = 'rgba(242,239,233,.3)'; ctx.lineWidth = 1.1 * k;
-  ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), r * k, Math.PI * 1.05, Math.PI * 1.85); ctx.stroke();
-  ctx.fillStyle = '#19191b'; disc(p, r * .55);
-  ctx.fillStyle = '#3a3a3d'; disc(p, r * .2);
-}
-function disc(p, r) { ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), r * k, 0, TAU); ctx.fill(); }
+  // Camera: long lens, three-quarter view, the arm fitted into the free area above the copy.
+  const view = new THREE.Vector3(.62, .3, 1).normalize();
+  function size() {
+    const W = innerWidth, Hh = innerHeight, wide = W > 820;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W, Hh, false);
+    const cx = wide ? .56 : .53, cy = wide ? .41 : .33, fw = (wide ? .56 : .84) * W, fh = (wide ? .7 : .5) * Hh;
+    camera.aspect = W / Hh;
+    const dist = ball.radius * Hh / (Math.tan(camera.fov * Math.PI / 360) * Math.min(fw * 1.1, fh)) * .8;
+    camera.position.copy(mid).addScaledVector(view, dist); camera.lookAt(mid);
+    camera.updateProjectionMatrix();
+    camera.projectionMatrix.elements[8] -= cx * 2 - 1; camera.projectionMatrix.elements[9] += cy * 2 - 1;   // lens shift
+    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    document.body.style.setProperty('--gx', cx * 100 + '%'); document.body.style.setProperty('--gy', cy * 100 + '%');
+  }
+  addEventListener('resize', () => { size(); if (reduce) draw(BUILT + .1); });
+  size();
 
-function frame(t) {
-  if (W < 40 || H < 70) { ctx.clearRect(0, 0, cv.width, cv.height); return; }
-  const st = stateAt(t), w = st.w;
-  // Two-link inverse kinematics, elbow kept high.
-  const dx = w[0] - S.x, dy = w[1] - S.y;
-  const d = Math.min(Math.max(Math.hypot(dx, dy), Math.abs(L1 - L2) + 1), L1 + L2 - 1);
-  const a = Math.atan2(dy, dx), al = Math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d));
-  const th = a - al, E = [S.x + L1 * Math.cos(th), S.y + L1 * Math.sin(th)];
+  let px = 0, sx = 0;
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') px = e.clientX / innerWidth * 2 - 1; }, { passive: true });
 
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, W, H);
+  const pose = {};
+  let shown = -1, flying = null, done = false;
+  function draw(time) {
+    const t = time % CYCLE, out = t - LEAVE;
+    let count = 0, fl = false, current = parts[0];
+    for (const p of parts) {
+      const s = T0 + p.i * STEP, a = clamp((t - s) / FLY);
+      const leave = out > 0 ? smooth(0, 1, (out - (N - 1 - p.i) * .11) / .7) : 0;   // last part in, first back to drawing
+      const e = outQuint(a) * (1 - leave);                       // 0 away, 1 seated
+      p.fly.position.copy(p.off).multiplyScalar(1 - outQuint(a));
+      p.fly.quaternion.setFromAxisAngle(p.axis, (1 - outQuint(a)) * .7);
+      const seen = leave ? 1 - leave : smooth(0, .22, a);
+      const cool = smooth(s + FLY * .46, s + FLY * .46 + .6, t);                  // vermilion and denser in flight, then ink
+      p.mat.uniforms.uAlpha.value = p.k * seen * (2.2 - 1.2 * cool); p.solid.visible = seen > .003;
+      p.mat.uniforms.uColor.value.copy(HOT).lerp(INK, cool);
+      // The stand-in is drawn first; once its part has arrived the edges firm up a little, and they stay when the parts go.
+      const drawn = time < CYCLE ? smooth(.15 + p.i * .03, .9 + p.i * .03, t) : 1;
+      p.lines.material.opacity = drawn * (EDGE0 + (EDGE1 - EDGE0) * smooth(.6, 1, e));
+      p.lines.visible = drawn > .003;
+      if (t >= s && leave < .5) { count++; current = p; if (a < .8) fl = true; }
+    }
+    // Once built, the arm moves a little and comes back to the pose the parts are fitted in.
+    const u = clamp((t - BUILT - .4) / (MOVE - 1.2)), env = Math.sin(Math.PI * u) ** 2 * (u > 0 && u < 1 ? 1 : 0), w = u * Math.PI * 2;
+    pose.pan = POSE.pan + env * .42 * Math.sin(w);
+    pose.lift = POSE.lift + env * .26 * Math.sin(w * 2);
+    pose.elbow = POSE.elbow - env * .3 * Math.sin(w * 2 + .5);
+    pose.flex = POSE.flex + env * .32 * Math.sin(w + 1);
+    pose.roll = POSE.roll + env * .7 * Math.sin(w);
+    pose.grip = POSE.grip + env * .55 * Math.sin(w * 3);
+    setPose(pose);
 
-  // Floor line, fading out at both ends.
-  let g;
-  g = ctx.createLinearGradient(X(VIEW.x0), 0, X(VIEW.x1), 0);
-  g.addColorStop(0, 'rgba(242,239,233,0)'); g.addColorStop(.3, 'rgba(242,239,233,.3)');
-  g.addColorStop(.85, 'rgba(242,239,233,.3)'); g.addColorStop(1, 'rgba(242,239,233,0)');
-  ctx.fillStyle = g; ctx.fillRect(X(VIEW.x0), Y(0), (VIEW.x1 - VIEW.x0) * k, Math.max(1, k));
+    sx += (px - sx) * .04;
+    stage.rotation.y = (reduce ? 0 : Math.sin(time * .16) * .1) + sx * .14;
+    stage.position.set(0, 0, 0); stage.updateMatrix();
+    // turn about the arm's own vertical axis, not the world origin
+    stage.position.copy(mid).applyAxisAngle(THREE.Object3D.DEFAULT_UP, stage.rotation.y).negate().add(mid); stage.position.y = 0;
 
-  // Plinths and the parts resting on them.
-  for (const px of [PL.A, PL.B]) box(px, PL.h / 2, PL.w, PL.h, '#1b1b1d', 'rgba(242,239,233,.3)');
-  st.rest.forEach((r, i) => { if (i !== st.carry) box(r.x, r.y, BW, BH - 1.2, BLOCK_COL[i], 'rgba(255,255,255,.35)'); });
+    if (count !== shown) {
+      shown = count;
+      pnum.textContent = String(count).padStart(2, '0') + '/' + N;
+      pname.textContent = count === 0 ? 'SO-101' : current.name;
+    }
+    const built = count === N && !fl;
+    if (built !== done) { done = built; pname.textContent = built ? 'Every part sourced' : count ? current.name : 'SO-101'; }
+    if (fl !== flying) { flying = fl; read.classList.toggle('fly', fl); }
+    renderer.render(scene, camera);
+  }
 
-  // Base and turret.
-  ctx.fillStyle = '#1d1d1f';
-  ctx.beginPath(); ctx.moveTo(X(S.x - 38), Y(0)); ctx.lineTo(X(S.x + 38), Y(0));
-  ctx.lineTo(X(S.x + 27), Y(36)); ctx.lineTo(X(S.x - 27), Y(36)); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = 'rgba(242,239,233,.28)'; ctx.lineWidth = 1.1 * k; line([S.x - 38, 0], [S.x - 27, 36]);
-  box(S.x, 3, 86, 6, '#242426', 'rgba(242,239,233,.25)');
-  box(S.x, 49, 46, 26, '#252527', 'rgba(242,239,233,.3)');
-  box(S.x, 66, 34, 10, '#1b1b1d');
-
-  // Cable along the back of the upper arm.
-  const bx = Math.sin(th), by = -Math.cos(th);
-  const c0 = [S.x + 13, S.y + 4], c2 = [lerp(S.x, E[0], .8) + bx * 9, lerp(S.y, E[1], .8) + by * 9];
-  ctx.strokeStyle = '#2c2c2f'; ctx.lineWidth = 2.4 * k; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(X(c0[0]), Y(c0[1]));
-  ctx.quadraticCurveTo(X((c0[0] + c2[0]) / 2 + bx * 30), Y((c0[1] + c2[1]) / 2 + by * 30), X(c2[0]), Y(c2[1])); ctx.stroke();
-
-  link([S.x, S.y], E, 30, '#27272a');
-  link(E, w, 22, '#2a2a2d');
-
-  // Tool: wrist block, two fingers, and the part it carries.
-  if (st.carry !== null) box(w[0], w[1] - GRIP, BW, BH - 1.2, BLOCK_COL[st.carry], 'rgba(255,255,255,.35)');
-  const gap = BW / 2 + 1.5 + st.open * 6;
-  box(w[0], w[1] - 13, 2 * gap + 8, 5, '#2a2a2d', 'rgba(242,239,233,.3)');
-  box(w[0] - gap - 1.5, w[1] - 13 - 10, 4, 20, '#2a2a2d');
-  box(w[0] + gap + 1.5, w[1] - 13 - 10, 4, 20, '#2a2a2d');
-  box(w[0], w[1] - 6, 12, 12, '#202022');
-
-  joint([S.x, S.y], 19); joint(E, 15); joint(w, 10.5);
-
-  // Status light on the forearm.
-  const led = [lerp(E[0], w[0], .3), lerp(E[1], w[1], .3)], pulse = reduce ? 1 : .55 + .45 * Math.sin(t * 2.2);
-  ctx.save(); ctx.shadowColor = '#d4432f'; ctx.shadowBlur = 10 * k * pulse; ctx.globalAlpha = .5 + .5 * pulse;
-  ctx.fillStyle = '#d4432f'; disc(led, 2.1); ctx.restore();
-}
-
-const ro = new ResizeObserver(() => { size(); if (reduce) frame(8.2); });
-ro.observe(cv);
-if (!reduce) {
-  let t0 = null, vis = true;
-  document.addEventListener('visibilitychange', () => { vis = !document.hidden; });
-  const loop = now => { if (t0 === null) t0 = now; if (vis) frame((now - t0) / 1000 + 1.2); requestAnimationFrame(loop); };
+  canvas.classList.add('on'); read.classList.add('on');
+  if (reduce) { draw(BUILT + .1); return; }
+  let t0 = null, vis = !document.hidden, last = 0;
+  document.addEventListener('visibilitychange', () => { vis = !document.hidden; t0 = null; });
+  const loop = now => {
+    if (vis) { if (t0 === null) t0 = now - last * 1000; last = (now - t0) / 1000; draw(last); }
+    requestAnimationFrame(loop);
+  };
   requestAnimationFrame(loop);
-}
 }
 </script>
 </body>

@@ -1,8 +1,10 @@
 # Realize teaser landing page
 
-One static file: `index.html`. No build step. Fonts load from Google Fonts; everything else is inline.
+One static page: `index.html`, plus one 3D model, `assets/so101.glb`. No build step. Fonts load from Google Fonts and three.js from the jsDelivr CDN (pinned to 0.170.0); everything else is inline.
 
 The live site stores sign-ups in the Supabase project `realize-website`, table `waitlist`.
+
+To look at it locally, serve the folder (`python3 -m http.server`) and open `http://localhost:8000`. Opening the file directly shows the page without the arm, because browsers block module scripts and model loading from `file://`.
 
 With an empty `CONFIG`, the page runs in **preview mode**: the form works and shows the success state, but nothing is saved, and the footer says "Preview: sign-ups are not stored yet". That line disappears once a backend is set.
 
@@ -60,7 +62,15 @@ The page sends `email`, `source` (hostname) and `referrer`. A duplicate email re
 
 ## What's on the page
 
-- The look follows the Realize pitch deck: near-black ground, off-white heavy condensed caps (Anton), one red (#d4432f), small monospace labels.
-- A dim robot arm drawn on a canvas stands beside the wordmark and moves parts between two stacks. It holds still for visitors with "reduce motion" turned on.
-- REALIZE wordmark, the line "Automating mechanical design.", one short sentence, the email form. No photos, customers, logos or numbers.
-- One screen, no scrolling, on desktop and phones. The wordmark rises in on load; that is skipped for visitors with "reduce motion" turned on.
+- A warm grey-white ground (`#ecebe8`) with a soft light spot behind the arm and a faint paper grain, warm near-black type, and one vermilion (`#e5472b`) that appears only on a part while it is in flight.
+- Type: Host Grotesk at regular weight for the wordmark and headline, Geist Mono for the small labels.
+- The arm stands for a customer's design, not for our product, so it is drawn see-through, like glass with inked edges, with no lighting or shadow. It is a real SO-101, rendered with three.js. It starts as faint outlines. Its 17 parts then arrive one at a time, in vermilion until they settle, the finished arm moves for a few seconds, and it fades back to outlines and starts again (about 26 seconds a loop). The label at the top right names the part being placed, counts them, and ends on "Every part sourced".
+- Bottom left: "Automating mechanical design." and one sentence. Bottom right: the email form. No photos, customers, logos or numbers.
+- One screen, no scrolling, on desktop and phones. For visitors with "reduce motion" turned on, the arm is shown finished and still.
+- If WebGL, the CDN or the model is unavailable, the page shows everything except the arm; the form does not depend on it.
+
+## The arm model
+
+`assets/so101.glb` holds the 13 distinct meshes of the SO-101 follower arm from [TheRobotStudio/SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100) (`Simulation/SO101`), which is licensed under Apache-2.0. See `assets/NOTICE.md`. The meshes were changed for the web: simplified from 322,564 to 80,938 triangles, quantised and meshopt-compressed (288 KB). The joint positions in `index.html` (`LINKS`, `JOINTS`) come from `so101_new_calib.urdf` in the same folder.
+
+To change how the arm looks or moves, edit the constants near the top of the module script in `index.html`: `POSE` (joint angles in radians while it is built), `T0`, `STEP`, `FLY`, `MOVE`, `OUT` (timing in seconds), `GLASS`, `EDGE0`, `EDGE1` (how strongly the arm is drawn), and the colours `INK` and `HOT`.
