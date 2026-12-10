@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Realize</title>
-<meta name="claude:search" content="A one-screen teaser landing page for Realize, a hardware design company. A warm grey-white page with a see-through 3D drawing of an SO-101 robot arm in the middle, like glass with inked edges: it starts as faint outlines and its seventeen parts arrive one by one, each in vermilion until it settles, while a small label counts the parts sourced. The line Automating mechanical design at the bottom left, an email waitlist form at the bottom right, small monospace labels. No scrolling.">
+<meta name="claude:search" content="A one-screen teaser landing page for Realize, a hardware design company. A warm grey-white page with a see-through 3D drawing of an SO-101 robot arm in the middle, like glass with inked edges: it starts as faint outlines and its seventeen parts arrive one by one, each in vermilion until it settles. Beside it a parts list fills in row by row: what is in your CAD on the left, what to order on the right, with a thin line joining each part to its row. The line Automating mechanical design at the bottom left, an email waitlist form at the bottom right, small monospace labels. No scrolling.">
 <meta name="description" content="Realize is automating mechanical design: from design to every part, ready to order. Join the waitlist.">
 <meta property="og:title" content="Realize">
 <meta property="og:description" content="Automating mechanical design. Join the waitlist.">
@@ -18,11 +18,12 @@
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <style>
-/* IDEA    your CAD in, every part found: a see-through drawing of somebody's design (the SO-101 arm), whose parts
-           arrive one by one as they are sourced. The arm is the customer's design, not the product, so it stays a drawing
+/* IDEA    your CAD in, a parts list out: a see-through drawing of somebody's design (the SO-101 arm), whose parts
+           arrive one by one as they are sourced, each joined by a thin line to the row it becomes in the list beside it.
+           The arm is the customer's design, not the product, so it stays a drawing; the list is the product
    COLOUR  warm grey-white ground #ecebe8, warm near-black ink, one vermilion used only for a part in flight
    TYPE    Host Grotesk (regular weight, tight) + Geist Mono for the small technical labels
-   LAYOUT  one screen, no scroll: the arm fills the upper middle, headline bottom left, form bottom right */
+   LAYOUT  one screen, no scroll: the arm fills the upper middle, parts list top right, headline bottom left, form bottom right */
 :root{color-scheme:light;--bg:#ecebe8;--ink:#1a1917;--soft:rgba(26,25,23,.62);--dim:rgba(26,25,23,.42);--rule:rgba(26,25,23,.16);--hot:#e5472b;--pad:max(4vw,20px)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink)}
@@ -59,6 +60,29 @@ button[disabled]{opacity:.6;cursor:progress}
 .note.ok{color:var(--ink);font-size:16px}
 .note.err{color:#b8321a}
 .done form{display:none}
+/* The parts list: what the CAD holds on the left, what to order on the right. Wide screens: beside the arm.
+   Narrower: above the form, showing only the three newest rows. */
+#bom{position:fixed;z-index:1;top:clamp(62px,9.500svh,92px);right:var(--pad);width:340px;margin:0;padding:0;list-style:none;font:400 11px/1.3 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;opacity:0;transition:opacity .6s}
+#bom.on{opacity:1}
+#bom li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;padding:6px 0;border-bottom:1px solid rgba(26,25,23,.08);color:var(--dim);opacity:0;transform:translateY(5px);transition:opacity .45s ease,transform .45s ease}
+#bom li.on,#bom li.head{opacity:1;transform:none}
+#bom li.head{text-transform:uppercase;letter-spacing:.04em;font-size:10.500px;border-bottom-color:var(--rule)}
+#bom .a{color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bom .a em{font-style:normal;color:var(--dim)}
+#bom .b{text-align:right;white-space:nowrap}
+#bom li.buy .b{color:var(--ink);font-weight:500}
+#bom .n{font-variant-numeric:tabular-nums;transition:color .3s}
+#bom li.cur .n{color:var(--hot)}
+#lead{position:fixed;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .35s}
+#lead.on{opacity:1}
+#lead path{fill:none;stroke:var(--hot);stroke-width:1;vector-effect:non-scaling-stroke}
+#lead circle{fill:var(--hot)}
+@media(max-width:1279px){
+  #bom{position:static;width:auto;margin:0 0 14px}
+  #bom li:not(.head):not(.rec){display:none}
+  #lead{display:none}
+}
+@media(max-width:1279px) and (max-height:720px){#bom{display:none}}
 footer{grid-row:4;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:12px 0 max(16px,env(safe-area-inset-bottom));color:var(--dim);border-top:1px solid var(--rule)}
 footer a{color:inherit;text-decoration:none}
 footer a:hover{color:var(--ink)}
@@ -71,15 +95,16 @@ footer a:hover{color:var(--ink)}
   footer .credit{display:none}
 }
 @media(max-height:560px){.sub,.note:not(.ok):not(.err){display:none}}
-@media(prefers-reduced-motion:reduce){main{animation:none}#arm,.read{transition:none}}
+@media(prefers-reduced-motion:reduce){main{animation:none}#arm,.read,#bom,#bom li{transition:none}}
 </style>
 </head>
 <body>
 <canvas id="arm" aria-hidden="true"></canvas>
+<svg id="lead" aria-hidden="true"><path/><circle r="2.500"/></svg>
 
 <header>
   <span class="brand">Realize</span>
-  <span class="mono read" id="read" aria-hidden="true"><i></i><span id="pname">SO-101</span><b id="pnum">00/17</b></span>
+  <span class="mono read" id="read" aria-hidden="true"><i></i><span id="pname">Reading CAD</span><b id="pnum">00/17</b></span>
 </header>
 
 <main id="copy">
@@ -88,6 +113,7 @@ footer a:hover{color:var(--ink)}
     <p class="sub">From design to every part, ready to order.</p>
   </div>
   <div class="join">
+    <ul id="bom" aria-hidden="true"><li class="head"><span></span><span>In your CAD</span><span>To order</span></li></ul>
     <form id="wl" novalidate>
       <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="company_site" id="hp" tabindex="-1" autocomplete="off"></label>
       <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email" required aria-label="Email address">
@@ -197,11 +223,14 @@ const JOINTS = [
   ['elbow', 'upper', 'lower', -.11257,-.028,0, 0,0,H], ['flex', 'lower', 'wrist', -.1349,.0052,0, 0,0,-H],
   ['roll', 'wrist', 'gripper', 0,-.0611,.0181, H,.04868,P], ['grip', 'gripper', 'jaw', .0202,.0188,-.0234, H,0,0]
 ];
-const NAMES = { base_so101_v2: 'Base', base_motor_holder_so101_v1: 'Base motor holder', sts3215_03a_v1: 'STS3215 servo',
-  sts3215_03a_no_horn_v1: 'STS3215 servo', waveshare_mounting_plate_so101_v2: 'Controller plate',
-  motor_holder_so101_base_v1: 'Shoulder motor holder', rotation_pitch_so101_v1: 'Shoulder bracket', upper_arm_so101_v1: 'Upper arm',
-  under_arm_so101_v1: 'Lower arm', motor_holder_so101_wrist_v1: 'Wrist motor holder', wrist_roll_pitch_so101_v2: 'Wrist',
+const NAMES = { base_so101_v2: 'Base', base_motor_holder_so101_v1: 'Base holder', sts3215_03a_v1: 'Servo motor',
+  sts3215_03a_no_horn_v1: 'Servo motor', waveshare_mounting_plate_so101_v2: 'Controller plate',
+  motor_holder_so101_base_v1: 'Shoulder holder', rotation_pitch_so101_v1: 'Shoulder bracket', upper_arm_so101_v1: 'Upper arm',
+  under_arm_so101_v1: 'Lower arm', motor_holder_so101_wrist_v1: 'Wrist holder', wrist_roll_pitch_so101_v2: 'Wrist',
   wrist_roll_follower_so101_v1: 'Gripper', moving_jaw_so101_v1: 'Jaw' };
+// What each kind of part resolves to. The servo is the one catalogue part in these meshes; it is the exact
+// variant the SO-101 follower arm uses (upstream bill of materials). Everything else is a custom printed part.
+const BUY = 'Feetech STS3215 7.4V 1/345', MAKE = '3D print';
 const POSE = { pan: 0, lift: -.6, elbow: .72, flex: .6, roll: 0, grip: .55 };
 
 // Timeline, seconds. Outlines first, parts fly in one after another, the arm moves a little, parts fade back to outlines, repeat.
@@ -237,7 +266,7 @@ function start(gltf) {
     plain.setAttribute('position', new THREE.BufferAttribute(pos, 3)); plain.setIndex(g.getIndex());
     const name = o.name || o.parent.name;
     edge[name] = new THREE.EdgesGeometry(plain, 34);
-    geo[name] = toCreasedNormals(plain, .62);
+    geo[name] = toCreasedNormals(plain, .62); geo[name].computeBoundingBox();
   });
 
   // Kinematic tree. URDF is z-up; the stage turns it y-up and carries the slow drift.
@@ -269,7 +298,18 @@ function start(gltf) {
     // The stand-in: only the part's edges, very faint, where the part will sit.
     const lines = new THREE.LineSegments(edge[mesh], new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0, depthWrite: false, depthTest: false }));
     home.add(lines);
-    parts.push({ name: NAMES[mesh], k: servo ? GLASS * 1.15 : GLASS, home, fly, solid, mat, lines, off: new THREE.Vector3(), axis: new THREE.Vector3(), i: parts.length });
+    parts.push({ name: NAMES[mesh], buy: !!servo, c: geo[mesh].boundingBox.getCenter(new THREE.Vector3()), k: servo ? GLASS * 1.15 : GLASS, home, fly, solid, mat, lines, off: new THREE.Vector3(), axis: new THREE.Vector3(), i: parts.length });
+  }
+  // One list row per kind of part, in the order the kinds first arrive.
+  const bom = document.getElementById('bom'), lead = document.getElementById('lead'), rows = [];
+  for (const p of parts) {
+    let r = rows.find(r => r.name === p.name);
+    if (!r) {
+      const li = document.createElement('li'); if (p.buy) li.className = 'buy';
+      li.innerHTML = '<span class="n">' + String(rows.length + 1).padStart(2, '0') + '</span><span class="a">' + p.name + ' <em></em></span><span class="b">' + (p.buy ? BUY : MAKE) + '</span>';
+      bom.append(li); rows.push(r = { name: p.name, li, em: li.querySelector('em'), qty: 0, was: -1, top: -1 });
+    }
+    p.row = r;
   }
   const N = parts.length, BUILT = T0 + (N - 1) * STEP + FLY, LEAVE = BUILT + MOVE, CYCLE = LEAVE + OUT + .6;
 
@@ -287,10 +327,13 @@ function start(gltf) {
 
   // Camera: long lens, three-quarter view, the arm fitted into the free area above the copy.
   const view = new THREE.Vector3(.62, .3, 1).normalize();
+  let big = false;                  // true when the list sits beside the arm
   function size() {
     const W = innerWidth, Hh = innerHeight, wide = W > 820;
+    
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W, Hh, false);
-    const cx = wide ? .56 : .53, cy = wide ? .41 : .33, fw = (wide ? .56 : .84) * W, fh = (wide ? .7 : .5) * Hh;
+    big = W >= 1280;
+    const cx = big ? .44 : wide ? .56 : .53, cy = wide ? .41 : .3, fw = (wide ? .56 : .84) * W, fh = (wide ? .7 : .5) * Hh;
     camera.aspect = W / Hh;
     const dist = ball.radius * Hh / (Math.tan(camera.fov * Math.PI / 360) * Math.min(fw * 1.1, fh)) * .8;
     camera.position.copy(mid).addScaledVector(view, dist); camera.lookAt(mid);
@@ -306,10 +349,11 @@ function start(gltf) {
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') px = e.clientX / innerWidth * 2 - 1; }, { passive: true });
 
   const pose = {};
-  let shown = -1, flying = null, done = false;
+  let shown = -1, flying = null, curRow = null, recent = '';
   function draw(time) {
     const t = time % CYCLE, out = t - LEAVE;
-    let count = 0, fl = false, current = parts[0];
+    let count = 0, fl = false, current = parts[0], inAir = null;
+    for (const r of rows) { r.qty = 0; r.top = -1; }
     for (const p of parts) {
       const s = T0 + p.i * STEP, a = clamp((t - s) / FLY);
       const leave = out > 0 ? smooth(0, 1, (out - (N - 1 - p.i) * .11) / .7) : 0;   // last part in, first back to drawing
@@ -324,7 +368,7 @@ function start(gltf) {
       const drawn = time < CYCLE ? smooth(.15 + p.i * .03, .9 + p.i * .03, t) : 1;
       p.lines.material.opacity = drawn * (EDGE0 + (EDGE1 - EDGE0) * smooth(.6, 1, e));
       p.lines.visible = drawn > .003;
-      if (t >= s && leave < .5) { count++; current = p; if (a < .8) fl = true; }
+      if (t >= s && leave < .5) { count++; current = p; p.row.qty++; p.row.top = p.i; if (a < .8) fl = true; if (a > .1 && a < .8) inAir = p; }
     }
     // Once built, the arm moves a little and comes back to the pose the parts are fitted in.
     const u = clamp((t - BUILT - .4) / (MOVE - 1.2)), env = Math.sin(Math.PI * u) ** 2 * (u > 0 && u < 1 ? 1 : 0), w = u * Math.PI * 2;
@@ -342,18 +386,35 @@ function start(gltf) {
     // turn about the arm's own vertical axis, not the world origin
     stage.position.copy(mid).applyAxisAngle(THREE.Object3D.DEFAULT_UP, stage.rotation.y).negate().add(mid); stage.position.y = 0;
 
-    if (count !== shown) {
-      shown = count;
-      pnum.textContent = String(count).padStart(2, '0') + '/' + N;
-      pname.textContent = count === 0 ? 'SO-101' : current.name;
-    }
+    if (count !== shown) { shown = count; pnum.textContent = String(count).padStart(2, '0') + '/' + N; }
     const built = count === N && !fl;
-    if (built !== done) { done = built; pname.textContent = built ? 'Every part sourced' : count ? current.name : 'SO-101'; }
+    const label = built ? 'Every part sourced' : count ? 'Sourcing' : 'Reading CAD';
+    if (pname.textContent !== label) pname.textContent = label;
     if (fl !== flying) { flying = fl; read.classList.toggle('fly', fl); }
+
+    // The list follows the arm: a row appears with its first part, its count ticks up, and it goes when its parts go.
+    const cur = inAir ? inAir.row : null;
+    for (const r of rows) if (r.qty !== r.was) {
+      r.was = r.qty; r.li.classList.toggle('on', r.qty > 0); if (r.qty) r.em.textContent = r.qty > 1 ? '×' + r.qty : '';
+    }
+    if (cur !== curRow) { if (curRow) curRow.li.classList.remove('cur'); if (cur) cur.li.classList.add('cur'); curRow = cur; }
+    const rec = rows.filter(r => r.qty).sort((x, y) => y.top - x.top).slice(0, 3);
+    const key = rec.map(r => r.name).join();
+    if (key !== recent) { recent = key; for (const r of rows) r.li.classList.toggle('rec', rec.includes(r)); }
+    // A leader line from the part in flight to its row, on screens where the list sits beside the arm.
+    const show = big && inAir;
+    if (show) {
+      v.copy(inAir.c); inAir.home.localToWorld(v).project(camera);
+      const x0 = (v.x + 1) / 2 * innerWidth, y0 = (1 - v.y) / 2 * innerHeight, b = cur.li.getBoundingClientRect(), x1 = b.left - 10, y1 = b.top + b.height / 2;
+      const xm = Math.max(x0 + 12, x1 - 34);
+      lead.firstElementChild.setAttribute('d', 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + 'L' + xm.toFixed(1) + ' ' + y1.toFixed(1) + 'L' + x1.toFixed(1) + ' ' + y1.toFixed(1));
+      lead.lastElementChild.setAttribute('cx', x0.toFixed(1)); lead.lastElementChild.setAttribute('cy', y0.toFixed(1));
+    }
+    lead.classList.toggle('on', !!show);
     renderer.render(scene, camera);
   }
 
-  canvas.classList.add('on'); read.classList.add('on');
+  canvas.classList.add('on'); read.classList.add('on'); bom.classList.add('on');
   if (reduce) { draw(BUILT + .1); return; }
   let t0 = null, vis = !document.hidden, last = 0;
   document.addEventListener('visibilitychange', () => { vis = !document.hidden; t0 = null; });
