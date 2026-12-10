@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Realize</title>
-<meta name="claude:search" content="A one-screen teaser landing page for Realize, a hardware design company. A huge heavy condensed REALIZE wordmark in off-white on near-black, a short tagline, a red waitlist button and small monospace labels. Visitors join a waitlist with their email. No scrolling.">
+<meta name="claude:search" content="A one-screen teaser landing page for Realize, a hardware design company. A heavy condensed REALIZE wordmark in off-white on near-black, with a dim animated robot arm beside it that moves parts between two stacks. A short tagline, a red waitlist button and small monospace labels. Visitors join a waitlist with their email. No scrolling.">
 <meta name="description" content="Realize. For the builders of what comes next. Join the waitlist.">
 <meta property="og:title" content="Realize">
 <meta property="og:description" content="For the builders of what comes next. Join the waitlist.">
@@ -16,21 +16,26 @@
 <style>
 /* VOICE the Realize pitch deck: loud type, few words, black and off-white with one red
    IDEA the deck's title slide as a web page
-   PICTURE none: the REALIZE wordmark is the picture
+   PICTURE a dim robot arm on the right, slowly moving parts between two stacks, like the deck's night launch-pad slide
    COLOUR near-black ground, off-white type, signal red #d4432f for the one action
    TYPE Anton (heavy condensed caps) + Inter, JetBrains Mono for small labels
-   LAYOUT one screen, no scroll: labels top, giant wordmark bottom-left, rule, tagline and form under it */
+   LAYOUT one screen, no scroll: labels top, wordmark bottom-left with the arm standing beside it, rule, tagline and form under it */
 :root{color-scheme:dark;--bg:#0b0b0b;--ink:#f2efe9;--soft:#a8a39a;--dim:#6f6b64;--red:#d4432f;--rule:rgba(242,239,233,.16)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink)}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink)}
 body{font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0 max(4vw,18px)}
 .mono{font:500 12px/1.4 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 0;color:var(--soft)}
 header .live{display:flex;align-items:center;gap:8px}
 header .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 2.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
-main{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(16px,3svh,36px)}
-h1{font:400 clamp(88px,min(27vw,42svh),420px)/.82 Anton,Impact,"Arial Narrow Bold",sans-serif;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 clamp(14px,2.4svh,28px) -.04em;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+main{min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(16px,3svh,36px)}
+.stage{flex:1;min-height:0;display:flex;align-items:flex-end;gap:2vw;margin-bottom:clamp(14px,2.4svh,28px)}
+.fig{flex:1;align-self:stretch;position:relative;margin-top:10px;clip-path:inset(-100vh -100vw 0 -100vw);animation:fade 1.6s .3s ease both}
+.fig::before{content:"";position:absolute;left:calc(var(--hx,50%) - var(--hr,0px));top:calc(var(--hy,50%) - var(--hr,0px));width:calc(2*var(--hr,0px));height:calc(2*var(--hr,0px));background:radial-gradient(closest-side,rgba(242,239,233,.11),rgba(242,239,233,0));pointer-events:none}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@keyframes fade{from{opacity:0}}
+h1{flex:none;font:400 clamp(72px,min(20vw,31svh),330px)/.82 Anton,Impact,"Arial Narrow Bold",sans-serif;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 0 -.04em;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
 .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px;border-top:1px solid var(--rule);padding-top:clamp(14px,2.4svh,24px)}
 .tag{font:400 clamp(22px,min(3vw,4.4svh),40px)/1.02 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
@@ -52,9 +57,10 @@ button[disabled]{opacity:.7;cursor:progress}
 .done form{display:none}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:14px 0 18px;color:var(--dim);border-top:1px solid var(--rule)}
 .preview{color:var(--red)}
-@media(max-width:700px){.row{flex-direction:column;align-items:stretch}.join{flex:none}h1{font-size:clamp(80px,min(30vw,26svh),200px)}}
+@media(max-width:999px){.stage{flex-direction:column;align-items:stretch;gap:6px}.fig{order:-1;margin-top:6px}h1{font-size:clamp(64px,min(24vw,19svh),200px)}}
+@media(max-width:700px){.row{flex-direction:column;align-items:stretch}.join{flex:none}}
 @media(max-height:600px){.sub{display:none}.note:not(.ok):not(.err){display:none}}
-@media(prefers-reduced-motion:reduce){h1,header .live::before{animation:none}}
+@media(prefers-reduced-motion:reduce){h1,.fig,header .live::before{animation:none}}
 </style>
 </head>
 <body>
@@ -64,7 +70,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;pa
 </header>
 
 <main id="copy">
-  <h1>Realize</h1>
+  <div class="stage">
+    <h1>Realize</h1>
+    <div class="fig" aria-hidden="true"><canvas id="arm"></canvas></div>
+  </div>
   <div class="row">
     <div>
       <p class="tag">For the builders of <em>what comes next.</em></p>
@@ -146,6 +155,164 @@ form.addEventListener('submit', async e => {
   } finally { go.disabled = false; go.textContent = 'Join the waitlist'; }
 });
 
+
+/* ---------- Robot arm: a dim side view, moving parts between two stacks ---------- */
+const cv = document.getElementById('arm'), ctx = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU = Math.PI * 2;
+// Scene units, y up, floor at y = 0.
+const VIEW = { x0: 52, x1: 372, y0: -2, y1: 236 };
+const S = { x: 310, y: 84 }, L1 = 118, L2 = 104, GRIP = 27;
+const PL = { A: 110, B: 205, h: 22, w: 50 }, BW = 34, BH = 13, HOVER = 150;
+const BLOCK_COL = ['#8d8981', '#d4432f', '#b9b5ad'];
+const ease = t => t < .5 ? 4*t*t*t : 1 - (-2*t + 2) ** 3 / 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+
+// Build one full cycle: three parts A to B, then three back.
+const segs = [];
+{
+  const stacks = { A: [0, 1, 2], B: [] };
+  const rest = [0, 1, 2].map(i => ({ x: PL.A, y: PL.h + (i + .5) * BH }));
+  let at = [PL.A, HOVER];
+  const add = (dur, to, o0, o1, carry, arc) => {
+    segs.push({ dur, from: at, to, o0, o1, carry, arc: arc || 0, rest: rest.map(r => ({ ...r })) });
+    at = to;
+  };
+  const moves = ['AB', 'AB', 'AB', 'BA', 'BA', 'BA'];
+  for (const m of moves) {
+    const src = m[0], dst = m[1], id = stacks[src].pop();
+    const sy = PL.h + (stacks[src].length + .5) * BH, dy = PL.h + (stacks[dst].length + .5) * BH;
+    if (at[0] !== PL[src]) add(1.5, [PL[src], HOVER], 1, 1, null, 14);
+    add(.9, [PL[src], sy + GRIP], 1, 1, null);
+    add(.35, [PL[src], sy + GRIP], 1, 0, null);
+    add(.9, [PL[src], HOVER], 0, 0, id);
+    add(1.5, [PL[dst], HOVER], 0, 0, id, 14);
+    add(.9, [PL[dst], dy + GRIP], 0, 0, id);
+    rest[id] = { x: PL[dst], y: dy };
+    add(.35, [PL[dst], dy + GRIP], 0, 1, null);
+    add(.8, [PL[dst], HOVER], 1, 1, null);
+    stacks[dst].push(id);
+  }
+}
+const CYCLE = segs.reduce((n, s) => n + s.dur, 0);
+
+function stateAt(t) {
+  let c = t % CYCLE, s = segs[0];
+  for (const g of segs) { if (c < g.dur) { s = g; break; } c -= g.dur; }
+  const e = ease(c / s.dur);
+  const w = [lerp(s.from[0], s.to[0], e), lerp(s.from[1], s.to[1], e) + Math.sin(Math.PI * e) * s.arc];
+  return { w, open: lerp(s.o0, s.o1, e), carry: s.carry, rest: s.rest };
+}
+
+let W = 0, H = 0, dpr = 1, k = 1, ox = 0, oy = 0;
+function size() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const vw = VIEW.x1 - VIEW.x0, vh = VIEW.y1 - VIEW.y0;
+  k = Math.min(W / vw, H / vh, 2.2);
+  const right = W >= 520;                       // wide: stand at the right edge; narrow: centred
+  ox = (right ? W - vw * k : (W - vw * k) / 2) - VIEW.x0 * k;
+  oy = H + VIEW.y0 * k;
+  const fig = cv.parentElement.style;
+  fig.setProperty('--hx', X(238) + 'px'); fig.setProperty('--hy', Y(96) + 'px'); fig.setProperty('--hr', 240 * k + 'px');
+}
+const X = x => ox + x * k, Y = y => oy - y * k;
+
+function link(a, b, w, body) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy) || 1;
+  let nx = -dy / n, ny = dx / n; if (ny < 0) { nx = -nx; ny = -ny; }   // normal pointing up
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#141415'; ctx.lineWidth = (w + 3) * k; line(a, b);
+  ctx.strokeStyle = body; ctx.lineWidth = w * k; line(a, b);
+  const o = w / 2 - 2.2;
+  ctx.lineCap = 'butt';
+  ctx.strokeStyle = 'rgba(0,0,0,.42)'; ctx.lineWidth = 5 * k;
+  line([a[0] - nx * (o - 2), a[1] - ny * (o - 2)], [b[0] - nx * (o - 2), b[1] - ny * (o - 2)]);
+  ctx.strokeStyle = 'rgba(242,239,233,.34)'; ctx.lineWidth = 1.1 * k;
+  line([a[0] + nx * o, a[1] + ny * o], [b[0] + nx * o, b[1] + ny * o]);
+}
+function line(a, b) { ctx.beginPath(); ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(b[0]), Y(b[1])); ctx.stroke(); }
+function box(cx, cy, w, h, fill, top) {
+  ctx.fillStyle = fill; ctx.fillRect(X(cx - w / 2), Y(cy + h / 2), w * k, h * k);
+  if (top) { ctx.fillStyle = top; ctx.fillRect(X(cx - w / 2), Y(cy + h / 2), w * k, Math.max(1, 1.1 * k)); }
+}
+function joint(p, r) {
+  ctx.fillStyle = '#141415'; disc(p, r + 1.6);
+  ctx.fillStyle = '#2b2b2e'; disc(p, r);
+  ctx.strokeStyle = 'rgba(242,239,233,.3)'; ctx.lineWidth = 1.1 * k;
+  ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), r * k, Math.PI * 1.05, Math.PI * 1.85); ctx.stroke();
+  ctx.fillStyle = '#19191b'; disc(p, r * .55);
+  ctx.fillStyle = '#3a3a3d'; disc(p, r * .2);
+}
+function disc(p, r) { ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), r * k, 0, TAU); ctx.fill(); }
+
+function frame(t) {
+  if (W < 40 || H < 70) { ctx.clearRect(0, 0, cv.width, cv.height); return; }
+  const st = stateAt(t), w = st.w;
+  // Two-link inverse kinematics, elbow kept high.
+  const dx = w[0] - S.x, dy = w[1] - S.y;
+  const d = Math.min(Math.max(Math.hypot(dx, dy), Math.abs(L1 - L2) + 1), L1 + L2 - 1);
+  const a = Math.atan2(dy, dx), al = Math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d));
+  const th = a - al, E = [S.x + L1 * Math.cos(th), S.y + L1 * Math.sin(th)];
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  // Floor line, fading out at both ends.
+  let g;
+  g = ctx.createLinearGradient(X(VIEW.x0), 0, X(VIEW.x1), 0);
+  g.addColorStop(0, 'rgba(242,239,233,0)'); g.addColorStop(.3, 'rgba(242,239,233,.3)');
+  g.addColorStop(.85, 'rgba(242,239,233,.3)'); g.addColorStop(1, 'rgba(242,239,233,0)');
+  ctx.fillStyle = g; ctx.fillRect(X(VIEW.x0), Y(0), (VIEW.x1 - VIEW.x0) * k, Math.max(1, k));
+
+  // Plinths and the parts resting on them.
+  for (const px of [PL.A, PL.B]) box(px, PL.h / 2, PL.w, PL.h, '#1b1b1d', 'rgba(242,239,233,.3)');
+  st.rest.forEach((r, i) => { if (i !== st.carry) box(r.x, r.y, BW, BH - 1.2, BLOCK_COL[i], 'rgba(255,255,255,.35)'); });
+
+  // Base and turret.
+  ctx.fillStyle = '#1d1d1f';
+  ctx.beginPath(); ctx.moveTo(X(S.x - 38), Y(0)); ctx.lineTo(X(S.x + 38), Y(0));
+  ctx.lineTo(X(S.x + 27), Y(36)); ctx.lineTo(X(S.x - 27), Y(36)); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(242,239,233,.28)'; ctx.lineWidth = 1.1 * k; line([S.x - 38, 0], [S.x - 27, 36]);
+  box(S.x, 3, 86, 6, '#242426', 'rgba(242,239,233,.25)');
+  box(S.x, 49, 46, 26, '#252527', 'rgba(242,239,233,.3)');
+  box(S.x, 66, 34, 10, '#1b1b1d');
+
+  // Cable along the back of the upper arm.
+  const bx = Math.sin(th), by = -Math.cos(th);
+  const c0 = [S.x + 13, S.y + 4], c2 = [lerp(S.x, E[0], .8) + bx * 9, lerp(S.y, E[1], .8) + by * 9];
+  ctx.strokeStyle = '#2c2c2f'; ctx.lineWidth = 2.4 * k; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(X(c0[0]), Y(c0[1]));
+  ctx.quadraticCurveTo(X((c0[0] + c2[0]) / 2 + bx * 30), Y((c0[1] + c2[1]) / 2 + by * 30), X(c2[0]), Y(c2[1])); ctx.stroke();
+
+  link([S.x, S.y], E, 30, '#27272a');
+  link(E, w, 22, '#2a2a2d');
+
+  // Tool: wrist block, two fingers, and the part it carries.
+  if (st.carry !== null) box(w[0], w[1] - GRIP, BW, BH - 1.2, BLOCK_COL[st.carry], 'rgba(255,255,255,.35)');
+  const gap = BW / 2 + 1.5 + st.open * 6;
+  box(w[0], w[1] - 13, 2 * gap + 8, 5, '#2a2a2d', 'rgba(242,239,233,.3)');
+  box(w[0] - gap - 1.5, w[1] - 13 - 10, 4, 20, '#2a2a2d');
+  box(w[0] + gap + 1.5, w[1] - 13 - 10, 4, 20, '#2a2a2d');
+  box(w[0], w[1] - 6, 12, 12, '#202022');
+
+  joint([S.x, S.y], 19); joint(E, 15); joint(w, 10.5);
+
+  // Status light on the forearm.
+  const led = [lerp(E[0], w[0], .3), lerp(E[1], w[1], .3)], pulse = reduce ? 1 : .55 + .45 * Math.sin(t * 2.2);
+  ctx.save(); ctx.shadowColor = '#d4432f'; ctx.shadowBlur = 10 * k * pulse; ctx.globalAlpha = .5 + .5 * pulse;
+  ctx.fillStyle = '#d4432f'; disc(led, 2.1); ctx.restore();
+}
+
+const ro = new ResizeObserver(() => { size(); if (reduce) frame(8.2); });
+ro.observe(cv);
+if (!reduce) {
+  let t0 = null, vis = true;
+  document.addEventListener('visibilitychange', () => { vis = !document.hidden; });
+  const loop = now => { if (t0 === null) t0 = now; if (vis) frame((now - t0) / 1000 + 1.2); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
 }
 </script>
 </body>
