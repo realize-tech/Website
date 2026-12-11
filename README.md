@@ -70,6 +70,21 @@ Each new sign-up can get one thank-you email. The design is `email/welcome.html`
 
 The sender is `Realize <hello@realize.company>`; change it in the SQL file if you want another address. `realize.company` has no mailbox yet, so replies to that address go nowhere until you set one up. A duplicate sign-up creates no new row and so sends no second email. If Resend is down or the key is missing, the sign-up is still saved. To stop the emails: `drop trigger waitlist_welcome on public.waitlist;`.
 
+## 4. Bounce tracking (optional)
+
+A sign-up with a mistyped address is still saved, and its welcome email bounces a little later, so the page cannot tell the visitor. Two things deal with that:
+
+- **On the page:** if the part after the `@` is one slip away from a common mail provider (`gmial.com`, `gmail.con`), the form asks "Did you mean …?" once. The visitor can take the correction or press join again to keep what they typed. The provider list is `KNOWN` in `index.html`.
+- **In the database:** `supabase/bounces.sql` adds `delivered_at`, `bounced_at` and `bounce_reason` to the waitlist and a function, `public.resend_event`, that Resend calls as a webhook. It only accepts calls carrying Resend's signature.
+
+Setup:
+
+1. Supabase, SQL editor: paste and run all of `supabase/bounces.sql`.
+2. Resend → Webhooks → Add webhook. Endpoint URL: `https://<project-ref>.supabase.co/rest/v1/rpc/resend_event?apikey=<publishable key>` (the same public key as in `index.html`). Events: `email.delivered`, `email.bounced`, `email.complained`.
+3. Copy the webhook's signing secret (`whsec_…`) and store it in the Supabase SQL editor with `select vault.create_secret('whsec_your_secret_here', 'resend_webhook_secret');`. Never put it in this repo. Until it is stored, every call is refused.
+
+Before writing to the list, leave out the dead addresses: `select email from public.waitlist where bounced_at is null order by created_at;`
+
 ## What's on the page
 
 - A warm grey-white ground (`#ecebe8`) with a soft light spot behind the arm and a faint paper grain, warm near-black type, and one vermilion (`#e5472b`) that appears only on the fastener being chosen and its leader line.
